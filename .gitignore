@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+apify_storage/
+storage/
+.vscode/
+.idea/
+venv/
+*.log
+.DS_Store
+# Added by Apify CLI
+storage
+node_modules
+.venv

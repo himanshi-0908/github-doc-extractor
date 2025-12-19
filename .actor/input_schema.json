@@ -1,0 +1,56 @@
+{
+  "title": "GitHub Documentation Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "source": {
+      "title": "📚 Documentation Source",
+      "type": "object",
+      "description": "Specify the GitHub repository to extract documentation from",
+      "editor": "json",
+      "properties": {
+        "url": {
+          "title": "GitHub Repository URL",
+          "type": "string",
+          "description": "Full URL or owner/repo format",
+          "editor": "textfield",
+          "example": "https://github.com/pallets/flask",
+          "pattern": ".*"
+        },
+        "githubToken": {
+          "title": "GitHub Token (Optional)",
+          "type": "string",
+          "description": "Personal access token for private repos and higher rate limits",
+          "editor": "textfield"
+        
+        }
+      },
+      "required": ["url"]
+    },
+    "options": {
+      "title": "⚙️ Processing Options",
+      "type": "object",
+      "description": "Configure what to extract and how",
+      "editor": "json",
+      "properties": {
+        "maxFiles": {
+          "title": "Maximum Files",
+          "type": "integer",
+          "description": "Limit the number of files to process (prevents timeouts)",
+          "default": 100,
+          "minimum": 1,
+          "maximum": 500,
+          "editor": "number"
+        },
+        "extractCodeDocs": {
+          "title": "Extract Code Documentation",
+          "type": "boolean",
+          "description": "Extract docstrings and comments from source code files",
+          "default": true,
+          "editor": "checkbox"
+        }
+      }
+    }
+  },
+  "required": ["source"]
+}

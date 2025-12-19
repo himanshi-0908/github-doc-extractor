@@ -1,0 +1,4 @@
+apify>=1.7.0
+PyGithub>=2.1.1
+mistune>=3.0.2
+pydantic>=2.5.0

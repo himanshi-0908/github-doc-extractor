@@ -1,0 +1,70 @@
+{
+  "actorSpecification": 1,
+  "name": "github-docs-intelligence",
+  "title": "GitHub Documentation Intelligence",
+  "description": "Extract and analyze documentation from any GitHub repository. Get structured data, quality scores, and actionable insights. Perfect for RAG systems, developer onboarding, and documentation audits.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "readme": "./README.md",
+  "categories": [
+    "DEVELOPER_TOOLS",
+    "AI",
+    "PRODUCTIVITY"
+  ],
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Extracted Documentation",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "metadata.name",
+              "metadata.description",
+              "metadata.language",
+              "metadata.stars",
+              "statistics.has_readme",
+              "statistics.documentation_files_count",
+              "statistics.total_words",
+              "status"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "metadata.name": {
+                "label": "Repository"
+              },
+              "metadata.description": {
+                "label": "Description"
+              },
+              "metadata.language": {
+                "label": "Language"
+              },
+              "metadata.stars": {
+                "label": "Stars"
+              },
+              "statistics.has_readme": {
+                "label": "README"
+              },
+              "statistics.documentation_files_count": {
+                "label": "Doc Files"
+              },
+              "statistics.total_words": {
+                "label": "Total Words"
+              },
+              "status": {
+                "label": "Status"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
